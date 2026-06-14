@@ -21,7 +21,18 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
+
+    public function anggota()
+{
+    return $this->hasMany(Anggota::class);
+}
+
+public function peminjaman()
+{
+    return $this->hasMany(Peminjamen::class);
+}
 
     /**
      * The attributes that should be hidden for serialization.
